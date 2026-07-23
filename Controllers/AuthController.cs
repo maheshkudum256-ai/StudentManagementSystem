@@ -1,0 +1,35 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using StudentManagementSystem.Helpers;
+using StudentManagementSystem.Models;
+
+namespace StudentManagementSystem.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class AuthController : ControllerBase
+    {
+        private readonly JwtHelper _jwtHelper;
+
+        public AuthController(JwtHelper jwtHelper)
+        {
+            _jwtHelper = jwtHelper;
+        }
+
+        [HttpPost("login")]
+        public IActionResult Login(LoginModel login)
+        {
+            if (login.Username == "admin"
+                && login.Password == "admin123")
+            {
+                var token = _jwtHelper.GenerateToken(login.Username);
+
+                return Ok(new
+                {
+                    Token = token
+                });
+            }
+
+            return Unauthorized();
+        }
+    }
+}
