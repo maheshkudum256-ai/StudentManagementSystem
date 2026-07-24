@@ -18,8 +18,23 @@ namespace StudentManagementSystem.Controllers
         [HttpPost("login")]
         public IActionResult Login(LoginModel login)
         {
-            if (login.Username == "admin"
-                && login.Password == "admin123")
+            if (login == null)
+            {
+                return BadRequest("Login data is required.");
+            }
+
+            if (string.IsNullOrWhiteSpace(login.Username))
+            {
+                return BadRequest("Username is required.");
+            }
+
+            if (string.IsNullOrWhiteSpace(login.Password))
+            {
+                return BadRequest("Password is required.");
+            }
+
+            if (login.Username == "admin" &&
+                login.Password == "admin123")
             {
                 var token = _jwtHelper.GenerateToken(login.Username);
 
